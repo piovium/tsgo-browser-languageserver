@@ -1,4 +1,4 @@
-# ts-browser-content-mapper
+# tsgo-browser-languageserver
 
 在浏览器 Worker 中运行 TypeScript 7.1.2 语言服务器 + JS 实现的 Content Mapper Server，从而支持浏览器 DSL 编辑体验。
 
