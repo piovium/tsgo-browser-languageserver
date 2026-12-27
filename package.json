@@ -13,6 +13,7 @@
     "svelte",
     "mdx"
   ],
+  "repository": "github:piovium/tsgo-browser-languageserver",
   "type": "module",
   "packageManager": "pnpm@12.30.1",
   "files": [
