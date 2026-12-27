@@ -95,7 +95,7 @@ test(
     });
     for (let i = 0; i < 2; i++) {
       const { pipe } = await client.sendRequest<{ pipe: string }>(
-        "typescript/initializeAPIConnection",
+        "custom/initializeAPISession",
       );
       await using api = connectAPI(pipe);
       await using snapshot = await api.getCurrentLanguageServerSnapshot();

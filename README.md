@@ -30,7 +30,7 @@ export default await createLanguageServer({
 });
 ```
 
-`enableAPI` 默认关闭，LSP 消息直接转发。开启后，客户端可以通过调用 `.initializeAPIConnection` 或发送 `typescript/initializeAPIConnection` 申请 SDK 通道，服务端也会同步 LSP 文件改动到 SDK 虚拟文件系统。
+`enableAPI` 默认关闭，LSP 消息直接转发。开启后，客户端可以通过调用 `.initializeAPISession` 或发送 `custom/initializeAPISession` 申请 SDK 通道，服务端也会同步 LSP 文件改动到 SDK 虚拟文件系统。
 
 `files` 是路径到文本的映射，用以初始化 TypeScript LSP 的文件系统，可存放 tsconfig、DTS 和源文件等：
 
@@ -74,7 +74,7 @@ await client.start();
 
 ```ts
 const { pipe } = await client.sendRequest<{ pipe: string }>(
-  "typescript/initializeAPIConnection",
+  "custom/initializeAPISession",
 );
 ```
 

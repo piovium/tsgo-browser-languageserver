@@ -228,8 +228,8 @@ test("LSP clients cannot open SDK sessions by default", async (t) => {
   const { capabilities, request } = await connect(t, { "tsconfig.json": "{}" });
   assert.partialDeepStrictEqual(capabilities.textDocumentSync, { save: true });
   await assert.rejects(
-    request("typescript/initializeAPIConnection"),
-    /InvalidRequest/,
+    Promise.try(() => request("custom/initializeAPISession")),
+    /disabled/,
   );
 });
 
@@ -243,7 +243,7 @@ test("early SDK requests return a JSON-RPC error through postMessage", async (t)
     postMessage: (message) => messages.push(message),
   });
   t.after(() => server.dispose());
-  const method = "typescript/initializeAPIConnection";
+  const method = "custom/initializeAPISession";
   server.send({ jsonrpc: "2.0", method });
   assert.deepEqual(messages, []);
   server.send({ jsonrpc: "2.0", method, id: "early" });
@@ -272,7 +272,7 @@ test("API sessions read the live LSP overlay and can reconnect", async (t) => {
     },
   });
   for (let i = 0; i < 2; i++) {
-    await using api = connectAPI(server.initializeAPIConnection());
+    await using api = connectAPI(server.initializeAPISession());
     await using snapshot = await api.getCurrentLanguageServerSnapshot();
     const project = await snapshot.getDefaultProjectForFile("/workspace/a.ts");
     const file = await project?.program.getSourceFile("/workspace/a.ts");

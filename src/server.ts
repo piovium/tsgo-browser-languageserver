@@ -45,7 +45,7 @@ export interface ServerOptions {
 
 export interface LanguageServer {
   /** After LSP initialization, open a private channel for one connectAPI client. */
-  initializeAPIConnection(): string;
+  initializeAPISession(): string;
   /** Forward a JSON-RPC message from an LSP client. */
   send(message: unknown): void;
   /** Change the backing file system and notify the LSP server. Use didChange for open buffers. */
@@ -192,7 +192,7 @@ export async function createLanguageServer(
   }
 
   const apiEnabled = options.enableAPI ?? false;
-  function initializeAPIConnection() {
+  function initializeAPISession() {
     if (!apiEnabled) {
       throw new Error("API connections are disabled");
     }
@@ -213,22 +213,19 @@ export async function createLanguageServer(
   // Only intercept client traffic. Mapper and SDK channels have their own IDs.
   let initializeId: number | string | undefined;
   function sendLSP(message: unknown) {
-    if (!apiEnabled) {
-      return send(message);
-    }
-    if (disposed) {
-      throw new Error("Language server disposed");
-    }
     const { method, id, params } = message as {
       method?: string;
       id?: number | string;
       params?: unknown;
     };
-    if (method === "typescript/initializeAPIConnection") {
+    if (method === "custom/initializeAPISession") {
+      if (!apiEnabled) {
+        throw new Error("API connections are disabled");
+      }
       if (id == null) return;
       let pipe;
       try {
-        pipe = initializeAPIConnection();
+        pipe = initializeAPISession();
       } catch (error) {
         options.postMessage({
           jsonrpc: "2.0",
@@ -239,6 +236,12 @@ export async function createLanguageServer(
       }
       options.postMessage({ jsonrpc: "2.0", id, result: { pipe } });
       return;
+    }
+    if (!apiEnabled) {
+      return send(message);
+    }
+    if (disposed) {
+      throw new Error("Language server disposed");
     }
     if (method === "initialize") {
       initializeId = id;
@@ -347,7 +350,7 @@ export async function createLanguageServer(
     throw error;
   }
   const server: LanguageServer = {
-    initializeAPIConnection,
+    initializeAPISession,
     send: sendLSP,
     updateFiles(changes) {
       if (disposed) throw new Error("Language server disposed");
