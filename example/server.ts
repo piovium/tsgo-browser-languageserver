@@ -1,8 +1,8 @@
-import { createLanguageServer } from "@gytx-ai-slops/ts-browser-content-mapper";
-import vue from "@gytx-ai-slops/ts-browser-content-mapper/vue";
-import mdx from "@gytx-ai-slops/ts-browser-content-mapper/mdx";
-import svelte from "@gytx-ai-slops/ts-browser-content-mapper/svelte";
-import source wasm from "@gytx-ai-slops/ts-browser-content-mapper/tsc.wasm";
+import { createLanguageServer } from "tsgo-browser-languageserver";
+import vue from "tsgo-browser-languageserver/vue";
+import mdx from "tsgo-browser-languageserver/mdx";
+import svelte from "tsgo-browser-languageserver/svelte";
+import source wasm from "tsgo-browser-languageserver/tsc.wasm";
 import typeFiles from "./types.json" with { type: "json" };
 import { sourceFiles } from "./projects";
 

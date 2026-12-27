@@ -1,6 +1,6 @@
 import { parentPort, workerData } from "node:worker_threads";
-import { createLanguageServer } from "@gytx-ai-slops/ts-browser-content-mapper";
-import source wasm from "@gytx-ai-slops/ts-browser-content-mapper/tsc.wasm";
+import { createLanguageServer } from "tsgo-browser-languageserver";
+import source wasm from "tsgo-browser-languageserver/tsc.wasm";
 
 const port = parentPort!;
 const postMessage = (message: unknown) => port.postMessage(message);

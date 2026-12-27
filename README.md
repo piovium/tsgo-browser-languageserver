@@ -12,11 +12,11 @@ import defer * as serverMod from "./server"
 self.onmessage = async ({ data }) => serverMod.default.send(data);
 
 // server.ts
-import { createLanguageServer } from "@gytx-ai-slops/ts-browser-content-mapper";
-import vue from "@gytx-ai-slops/ts-browser-content-mapper/vue";
-import mdx from "@gytx-ai-slops/ts-browser-content-mapper/mdx";
-import svelte from "@gytx-ai-slops/ts-browser-content-mapper/svelte";
-import source wasm from "@gytx-ai-slops/ts-browser-content-mapper/tsc.wasm";
+import { createLanguageServer } from "tsgo-browser-languageserver";
+import vue from "tsgo-browser-languageserver/vue";
+import mdx from "tsgo-browser-languageserver/mdx";
+import svelte from "tsgo-browser-languageserver/svelte";
+import source wasm from "tsgo-browser-languageserver/tsc.wasm";
 import typeFiles from "./types.json" with { type: "json" };
 import { sourceFiles } from "./projects";
 
@@ -79,7 +79,7 @@ const { pipe } = await client.sendRequest<{ pipe: string }>(
 ```
 
 ```ts
-import { connectAPI } from "@gytx-ai-slops/ts-browser-content-mapper";
+import { connectAPI } from "tsgo-browser-languageserver";
 
 async function readSource(pipe: string, path: string) {
   await using api = connectAPI(pipe);
@@ -99,7 +99,7 @@ async function readSource(pipe: string, path: string) {
 导出符合 `ContentMapper` 的对象，把它加入 `mappers`，并在项目的顶层 `contentMappers` 配置中填写对应包名与扩展名。下面的例子把以 `print ` 开头的单行表达式映射成 TypeScript。
 
 ```ts
-import type { ContentMapper } from "@gytx-ai-slops/ts-browser-content-mapper";
+import type { ContentMapper } from "tsgo-browser-languageserver";
 
 const print: ContentMapper = {
   name: "print-content-mapper",
@@ -150,6 +150,9 @@ pnpm dev
 </details>
 
 ## 示例 Mapper 基线
+
+> [!IMPORTANT]  
+> 示例 Mapper 均为 AI 生成代码，在官方 stdio 版本的 Mapper 基础上魔改形成，维护者未能人工审阅并不保证维护。
 
 | 入口      | 官方 Mapper                   | 版本           |
 | --------- | ----------------------------- | -------------- |

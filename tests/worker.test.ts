@@ -10,7 +10,7 @@ import type {
   FullDocumentDiagnosticReport,
   InitializeResult,
 } from "vscode-languageclient/browser";
-import { connectAPI } from "@gytx-ai-slops/ts-browser-content-mapper";
+import { connectAPI } from "tsgo-browser-languageserver";
 
 const rootUri = "file:///workspace";
 const init = {

@@ -16,8 +16,8 @@ import {
   connectAPI,
   createLanguageServer,
   type ContentMapper,
-} from "@gytx-ai-slops/ts-browser-content-mapper";
-import source wasm from "@gytx-ai-slops/ts-browser-content-mapper/tsc.wasm";
+} from "tsgo-browser-languageserver";
+import source wasm from "tsgo-browser-languageserver/tsc.wasm";
 import { declarations, frameworks } from "../example/declarations.mjs";
 
 const rootUri = "file:///workspace";
@@ -33,12 +33,14 @@ async function connect(
   t: TestContext,
   files: Record<string, string>,
   mapper?: ContentMapper,
+  enableAPI = false,
 ) {
   let id = 0;
   const pending = new Map<number, PromiseWithResolvers<unknown>>();
   const server = await createLanguageServer({
     files,
     wasm,
+    enableAPI,
     mappers: mapper ? [mapper] : [],
     postMessage(message) {
       const rpc = message as RequestMessage | ResponseMessage;
@@ -88,7 +90,7 @@ for (const lang of frameworks) {
     { timeout: 15000 },
     async (t) => {
       const { default: mapper } = await import(
-        "@gytx-ai-slops/ts-browser-content-mapper/" + lang
+        "tsgo-browser-languageserver/" + lang
       );
       const dir = "example/projects/" + lang + "/";
       const files = declarations(lang);
@@ -211,8 +213,7 @@ test(
 
 test("rejects duplicate mappers and non-normalized file names", async () => {
   const options = { wasm, files: {}, mappers: [], postMessage() {} };
-  const { default: mapper } =
-    await import("@gytx-ai-slops/ts-browser-content-mapper/mdx");
+  const { default: mapper } = await import("tsgo-browser-languageserver/mdx");
   await assert.rejects(
     createLanguageServer({ ...options, mappers: [mapper, mapper] }),
     /Duplicate/,
@@ -252,10 +253,15 @@ test("early SDK requests return a JSON-RPC error through postMessage", async (t)
 });
 
 test("API sessions read the live LSP overlay and can reconnect", async (t) => {
-  const { server, notify } = await connect(t, {
-    "a.ts": "const disk = 1;",
-    "tsconfig.json": "{}",
-  });
+  const { server, notify } = await connect(
+    t,
+    {
+      "a.ts": "const disk = 1;",
+      "tsconfig.json": "{}",
+    },
+    void 0,
+    true,
+  );
   const text = "const unsaved = 2;";
   notify("textDocument/didOpen", {
     textDocument: {
